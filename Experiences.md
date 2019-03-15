@@ -66,6 +66,8 @@ https://get-lauren.com/
 
 http://observer.com/2017/09/lauren-mccarthy-amazon-alexa-google-home/
 
+http://lauren-mccarthy.com/LAUREN
+
 ## Indigo Grey - Hammerstep
 
 https://www.youtube.com/watch?time_continue=145&v=GjwmF36xQ5A
