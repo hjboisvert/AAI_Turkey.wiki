@@ -60,12 +60,32 @@ https://www.theverge.com/2017/5/21/15670368/escape-room-the-nest-disney-imaginee
 
 https://noproscenium.com/playback-the-past-the-nest-review-834b47a2e6d
 
-## Bonus: Check Out the Haunted Hotel at City Tech - Running through October 31st.
-
-https://www.citytechtheatreworks.org/gravesendinn/
-
 ## LAUREN
 
 https://get-lauren.com/
 
 http://observer.com/2017/09/lauren-mccarthy-amazon-alexa-google-home/
+
+## Indigo Grey - Hammerstep
+
+https://www.youtube.com/watch?time_continue=145&v=GjwmF36xQ5A
+
+## Frankenstein AI
+
+http://frankenstein.ai/
+
+https://video.search.yahoo.com/yhs/search?fr=yhs-iba-1&hsimp=yhs-1&hspart=iba&p=frankenstein+ai+%2B+vimeo#id=1&vid=549770b49e4f2cb80c76fa6f86444e0e&action=click
+
+## Behind the City — Third Rail
+
+https://noproscenium.com/getting-lost-and-found-again-in-behind-the-city-the-nopro-review-4faf859234bb
+
+## The Lockdown — ABN AMRO
+
+https://thenextweb.com/artificial-intelligence/2018/05/24/review-the-lockdown-brings-minority-report-to-your-living-room/
+
+## au-dela des limites — teamlab
+
+https://www.youtube.com/watch?v=b6PROp_CFKk
+
+http://www.ericvaldenaire.com/en/news/teamlab-au-dela-des-limites-en/
