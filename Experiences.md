@@ -68,7 +68,7 @@ http://observer.com/2017/09/lauren-mccarthy-amazon-alexa-google-home/
 
 http://lauren-mccarthy.com/LAUREN
 
-## Indigo Grey - Hammerstep
+## Indigo Grey
 
 https://www.youtube.com/watch?time_continue=145&v=GjwmF36xQ5A
 
@@ -82,17 +82,17 @@ https://video.search.yahoo.com/yhs/search?fr=yhs-iba-1&hsimp=yhs-1&hspart=iba&p=
 
 https://noproscenium.com/getting-lost-and-found-again-in-behind-the-city-the-nopro-review-4faf859234bb
 
-## The Lockdown — ABN AMRO
+## The Lockdown
 
 https://thenextweb.com/artificial-intelligence/2018/05/24/review-the-lockdown-brings-minority-report-to-your-living-room/
 
-## au-dela des limites — teamlab
+## au-dela des limites
 
 https://www.youtube.com/watch?v=b6PROp_CFKk
 
 http://www.ericvaldenaire.com/en/news/teamlab-au-dela-des-limites-en/
 
-## Meow Wolf - Santa Fe
+## The Eternal Return
 
 https://www.youtube.com/watch?time_continue=3&v=lWFG9pRpDTA
 
