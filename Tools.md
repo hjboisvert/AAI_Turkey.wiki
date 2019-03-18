@@ -28,6 +28,9 @@
 
 - Affectiva (https://www.affectiva.com/)
 
+- Arduino (https://www.arduino.cc/)
+- Audacity (https://www.audacityteam.org/)
+
 - Scrivener (https://www.literatureandlatte.com/scrivener.php)
 
 - Creately (https://creately.com/)
