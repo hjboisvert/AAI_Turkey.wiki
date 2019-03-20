@@ -6,6 +6,10 @@ Command Line for Beginners: https://www.youtube.com/watch?v=HVsySz-h9r4
 
 Markdown Language Cheatsheet: https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet
 
+## PhotoScan
+
+https://www.agisoft.com/pdf/metashape-pro_1_5_en.pdf
+
 ## Meshmixer
 
 https://help.autodesk.com/view/MSHMXR/2019/ENU/
