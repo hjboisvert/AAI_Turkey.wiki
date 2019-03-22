@@ -8,4 +8,4 @@
 
 [Minimalism Made Monumental - Prada Marfa](http://www.bu.edu/cfa/minimalism-made-monumental/)
 
-![Persona - Personality Images](https://drive.google.com/drive/folders/1HpJnUHxvL7Q5u1mjHLqcF07hYQVra2fw?usp=sharing)
+[Persona - Personality Images](https://drive.google.com/drive/folders/1HpJnUHxvL7Q5u1mjHLqcF07hYQVra2fw?usp=sharing)
