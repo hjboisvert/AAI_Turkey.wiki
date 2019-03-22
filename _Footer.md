@@ -1,0 +1,1 @@
+[Altın Günü: A Guide to Mastering the Five Elements](http://yabangee.com/altin-gunu-blending-turkish-society/)
