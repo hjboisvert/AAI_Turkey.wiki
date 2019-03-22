@@ -1,9 +1,7 @@
 **Visual Resources**
 
 [Persona - Personality Images](https://drive.google.com/drive/folders/1HpJnUHxvL7Q5u1mjHLqcF07hYQVra2fw?usp=sharing)
-
-
-
+## 
 **Written Sources **
 
 [Altın Günü: A Guide to Mastering the Five Elements](http://yabangee.com/altin-gunu-blending-turkish-society/)
