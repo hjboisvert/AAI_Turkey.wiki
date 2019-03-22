@@ -15,4 +15,4 @@
 
 [Minimalism Made Monumental - Prada Marfa](http://www.bu.edu/cfa/minimalism-made-monumental/)
 
-[An Ethnographic Experiences and Stories from a Spectator Research](http://www.folkloredebiyat.org/Makaleler/1629702138_1-%20Bir%20seyirci.pdf)
+[An Ethnographic Experiences and Stories from a Spectator Research - Paper](http://www.folkloredebiyat.org/Makaleler/1629702138_1-%20Bir%20seyirci.pdf)
