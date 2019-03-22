@@ -1,3 +1,8 @@
-## Play As Process
+[Altın Günü: A Guide to Mastering the Five Elements](http://yabangee.com/altin-gunu-blending-turkish-society/)
 
-[name of the document](link goes in here)
+[New Dimensions in Testimony preserves Holocaust survivors stories as holograms](https://www.youtube.com/watch?v=w83pe-0noUU)
+[Lipton - Her Şeyi Bilen Kadın](https://www.youtube.com/watch?v=ZYS-2-JcUAY)
+
+[UX - 5 Stages in the Design Thinking Process](https://www.interaction-design.org/literature/article/5-stages-in-the-design-thinking-process)
+
+[Minimalism Made Monumental - Prada Marfa](http://www.bu.edu/cfa/minimalism-made-monumental/)
