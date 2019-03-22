@@ -6,7 +6,7 @@
 
 [Pitch Deck](https://drive.google.com/drive/u/0/folders/1xd0oT6b_DaRqvZdAQA15R7UwrP7KATFG)
 
-[Pitch Deck Sample - XTH] (https://drive.google.com/drive/u/0/folders/1xd0oT6b_DaRqvZdAQA15R7UwrP7KATFG)
+[Pitch Deck Sample - XTH](https://drive.google.com/drive/u/0/folders/1xd0oT6b_DaRqvZdAQA15R7UwrP7KATFG)
 
 [Script Sample - America2049](https://drive.google.com/drive/folders/0Bww4Mq2ypKEXNDczT2d1QWVWQVU?usp=sharing)
 
