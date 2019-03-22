@@ -1,6 +1,8 @@
 **Visual Resources**
 
 [Persona - Personality Images](https://drive.google.com/drive/folders/1HpJnUHxvL7Q5u1mjHLqcF07hYQVra2fw?usp=sharing)
+
+[Project Sketches - Mind Map](https://drive.google.com/drive/folders/1uYmo5sHfs2juUuZyRMIz_Q9InarJG_fw?usp=sharing)
 ## 
 
 **Written Resources**
