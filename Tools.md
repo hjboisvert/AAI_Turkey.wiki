@@ -29,6 +29,7 @@
 - Affectiva (https://www.affectiva.com/)
 
 - Arduino (https://www.arduino.cc/)
+
 - Audacity (https://www.audacityteam.org/)
 
 - Scrivener (https://www.literatureandlatte.com/scrivener.php)
@@ -40,8 +41,14 @@
 
 - XTH Sense (https://www.xth.io/)
 
-- Kinects
+- Kinects (https://developer.microsoft.com/en-us/windows/kinect)
 
-- Brainbit
+- Brainbit (https://brainbit.com/)
 
-- Emotiv 
+- Emotiv (https://www.emotiv.com/insight/)
+
+## Project Management
+
+- Trello (https://trello.com/)
+
+- Slack (https://slack.com/)
