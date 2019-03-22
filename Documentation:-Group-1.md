@@ -14,3 +14,5 @@
 [UX - 5 Stages in the Design Thinking Process](https://www.interaction-design.org/literature/article/5-stages-in-the-design-thinking-process)
 
 [Minimalism Made Monumental - Prada Marfa](http://www.bu.edu/cfa/minimalism-made-monumental/)
+
+[An Ethnographic Experiences and Stories from a Spectator Research](http://www.folkloredebiyat.org/Makaleler/1629702138_1-%20Bir%20seyirci.pdf)
