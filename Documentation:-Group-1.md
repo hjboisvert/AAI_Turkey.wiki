@@ -7,6 +7,8 @@
 
 **Written Resources**
 
+(2017 Best Holographic Projectors)[https://www.ireviews.com/comparisons/2017-best-holographic-projectors]
+
 [Altın Günü: A Guide to Mastering the Five Elements](http://yabangee.com/altin-gunu-blending-turkish-society/)
 
 [New Dimensions in Testimony preserves Holocaust survivors stories as holograms](https://www.youtube.com/watch?v=w83pe-0noUU)
