@@ -4,7 +4,9 @@
 
 [World Building Document](https://drive.google.com/file/d/0Bww4Mq2ypKEXdFpQWlliQmhoQWc/view?usp=sharing)
 
-[Pitch Deck](https://drive.google.com/file/d/16QLEkmdftGDTzj9RzKyLEkUrsBJv_yct/view?usp=sharing)
+[Pitch Deck - Keynote](https://drive.google.com/file/d/16QLEkmdftGDTzj9RzKyLEkUrsBJv_yct/view?usp=sharing)
+
+[Pitch Deck - Powerpoint] (https://drive.google.com/file/d/1CUluPl5w4pcRWcf_ALaqOlg86-wn0vM3/view?usp=sharing)
 
 [Pitch Deck Sample - XTH](https://drive.google.com/drive/u/0/folders/1xd0oT6b_DaRqvZdAQA15R7UwrP7KATFG)
 
