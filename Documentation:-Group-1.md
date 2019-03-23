@@ -7,7 +7,7 @@
 
 **Written Resources**
 
-(2017 Best Holographic Projectors)[https://www.ireviews.com/comparisons/2017-best-holographic-projectors]
+[2017 Best Holographic Projector](https://www.ireviews.com/comparisons/2017-best-holographic-projector)
 
 [Altın Günü: A Guide to Mastering the Five Elements](http://yabangee.com/altin-gunu-blending-turkish-society/)
 
