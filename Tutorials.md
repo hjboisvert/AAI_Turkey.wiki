@@ -56,6 +56,10 @@ https://www.sketchup.com/learn/videos/826
 
 https://www.youtube.com/watch?v=AfDcW2SgINs
 
+## TexturePacker
+
+https://www.codeandweb.com/texturepacker
+
 ## Unity
 
 Steps for Character Generation (and Export Settings):
