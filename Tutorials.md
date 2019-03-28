@@ -155,7 +155,11 @@ public class audioTrigger : MonoBehaviour
 
 ## AR Vuforia
 
-Part III – Vuforia Set Up:
+OVERVIEW:
+
+https://library.vuforia.com/articles/Training/Image-Target-Guide
+
+Vuforia Set Up:
 
 1. Create new Unity project (3D).
 2. If installed already, you’ll find in GameObject > Vuforia & also in Build & Player settings. Double Check. If not installed, click install in XR Settings, then import all packages.
@@ -168,6 +172,10 @@ Part III – Vuforia Set Up:
 9. Add digital assets next (i.e. 3D models) by placing assets as children of the target in the scene hierarchy. *Vuforia automatically sets up the necessary rendering & physics behaviors via DefaultTrackableEventHandler.cs.
 10. You can play scene to test in the Vuforia simulator [select configure in WebCam section]
 11. Build app same way as other Unity apps for IOS: https://unity3d.com/learn/tutorials/s/mobile-touch
+
+Triggering Sound associated with Target:
+
+https://developer.vuforia.com/forum/faq/unity-how-can-i-play-audio-when-targets-get-detected
 
 Part IV: Markerless Location-Based AR
 
