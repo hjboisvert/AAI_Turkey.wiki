@@ -152,3 +152,292 @@ public class audioTrigger : MonoBehaviour
 	}
 
  }
+
+## AR Vuforia
+
+Part III – Vuforia Set Up:
+
+1. Create new Unity project (3D).
+2. If installed already, you’ll find in GameObject > Vuforia & also in Build & Player settings. Double Check. If not installed, click install in XR Settings, then import all packages.
+3. If already installed, you’ll need to activate instead Player Settings > XR Settings by checking.
+4. Access Vuforia SDK by first adding ARCamera via GameObject drop down, and Deleting Main Camera, then save Scene.
+5. Press “Open Vuforia Configuration” [put in app license key, which you can get from registering for the Developers portal by hitting Dev > Add License after you sign in, then copy & paste #/letters back into Unity, hit save & press play, then you should see video.]
+6. Load and activate all Target Databases [to explore various types & add your own, sign into same portal above to add/manage targets].
+7. Print some targets from /Editor/Vuforia/ForPrint. [you’ll need to go to assets in Unity & click Vuforia + free = Core Sample].
+8. Next add targets to your scene: GameObject > Vuforia > Image [can adjust in inspector]
+9. Add digital assets next (i.e. 3D models) by placing assets as children of the target in the scene hierarchy. *Vuforia automatically sets up the necessary rendering & physics behaviors via DefaultTrackableEventHandler.cs.
+10. You can play scene to test in the Vuforia simulator [select configure in WebCam section]
+11. Build app same way as other Unity apps for IOS: https://unity3d.com/learn/tutorials/s/mobile-touch
+
+Part IV: Markerless Location-Based AR
+
+1, Go to drive & download UFO: https://drive.google.com/drive/folders/1SGhOkcNuXQrs62zD6etWGY1j-p7GDbHr?usp=sharing
+2. Drag into assets. You could also import these drone assets from inside Unity store: https://assetstore.unity.com/packages/3d/characters/robots/scifi-enemies-and-vehicles-15159
+3. Drag UFO obj into scene & change scale to .1, .1, .1 [if you can’t find it, select object in hierarchy, then press SHFT + F]
+4. Use transform tools to drag the UFO into the FOV (of AR camera). [you may need to click on the camera to see where it is]
+5. Click play, and you should see the UFO inside your camera view.
+6. But this will be static & stuck to your camera, so we want to detach it.
+7. Click on your camera, go to properties, and change “World Center Mode” to “device tracking”
+8. Click Vuforia Configure, make sure “enable device pose” is checked, then it will map to your gyroscope. **
+9. But, this will be a fixed distance from camera, so we want to add actual location next by creating a C# script.
+10. First, we’ll add a UI > Text by right clicking in the hierarchy, call it “Distance.”
+11. Inside Inspector type in “Distance: string of #s” & change text to white, and Horizontal Overflow to overflow.
+12. Next, right click on your Canvas, and create UI > Image to create a background, resize & center around Text.
+Change color & width.
+13. Then click on Distance and go to tag, add a tag, and call it “distanceText”
+14. Go back & select Distance, and link the correct Tag from drop down.
+15. Also, you ‘ll need to click on canvas again to change “Canvas Scaler” to “Scale with Screen Size.” You can also change the “Distance” anchor preset to default to bottom.
+16. Now go to Flying Disk & add a component, new script, call it “AugmentedScript”, C#.
+17. Copy script (and comments) & paste from below into your new C# component in MonoDev:
+
+using UnityEngine;
+using System.Collections;
+using UnityEngine.UI;
+
+public class AugmentedScript : MonoBehaviour
+{
+
+private float originalLatitude;
+private float originalLongitude;
+private float currentLongitude;
+private float currentLatitude;
+
+private GameObject distanceTextObject;
+private double distance;
+
+private bool setOriginalValues = true;
+
+private Vector3 targetPosition;
+private Vector3 originalPosition;
+
+private float speed = .1f;
+
+IEnumerator GetCoordinates()
+{
+//while true so this function keeps running once started.
+while (true) {
+// check if user has location service enabled
+if (!Input.location.isEnabledByUser)
+yield break;
+
+// Start service before querying location
+Input.location.Start (1f,.1f);
+
+// Wait until service initializes
+int maxWait = 20;
+while (Input.location.status == LocationServiceStatus.Initializing && maxWait > 0) {
+yield return new WaitForSeconds (1);
+maxWait–;
+}
+
+// Service didn’t initialize in 20 seconds
+if (maxWait < 1) {
+print (“Timed out”);
+yield break;
+}
+
+// Connection has failed
+if (Input.location.status == LocationServiceStatus.Failed) {
+print (“Unable to determine device location”);
+yield break;
+} else {
+// Access granted and location value could be retrieved
+print (“Location: ” + Input.location.lastData.latitude + ” ” + Input.location.lastData.longitude + ” ” + Input.location.lastData.altitude + ” ” + Input.location.lastData.horizontalAccuracy + ” ” + Input.location.lastData.timestamp);
+
+//if original value has not yet been set save coordinates of player on app start
+if (setOriginalValues) {
+originalLatitude = Input.location.lastData.latitude;
+originalLongitude = Input.location.lastData.longitude;
+setOriginalValues = false;
+}
+
+//overwrite current lat and lon everytime
+currentLatitude = Input.location.lastData.latitude;
+currentLongitude = Input.location.lastData.longitude;
+
+//calculate the distance between where the player was when the app started and where they are now.
+Calc (originalLatitude, originalLongitude, currentLatitude, currentLongitude);
+
+}
+Input.location.Stop();
+}
+}
+
+//calculates distance between two sets of coordinates, taking into account the curvature of the earth.
+public void Calc(float lat1, float lon1, float lat2, float lon2)
+{
+
+var R = 6378.137; // Radius of earth in KM
+var dLat = lat2 * Mathf.PI / 180 – lat1 * Mathf.PI / 180;
+var dLon = lon2 * Mathf.PI / 180 – lon1 * Mathf.PI / 180;
+float a = Mathf.Sin(dLat / 2) * Mathf.Sin(dLat / 2) +
+Mathf.Cos(lat1 * Mathf.PI / 180) * Mathf.Cos(lat2 * Mathf.PI / 180) *
+Mathf.Sin(dLon / 2) * Mathf.Sin(dLon / 2);
+var c = 2 * Mathf.Atan2(Mathf.Sqrt(a), Mathf.Sqrt(1 – a));
+distance = R * c;
+distance = distance * 1000f; // meters
+//set the distance text on the canvas
+distanceTextObject.GetComponent<Text> ().text = “Distance: ” + distance;
+//convert distance from double to float
+float distanceFloat = (float)distance;
+//set the target position of the ufo, this is where we lerp to in the update function
+targetPosition = originalPosition – new Vector3 (0, 0, distanceFloat * 12);
+//distance was multiplied by 12 so I didn’t have to walk that far to get the UFO to show up closer
+
+}
+
+void Start(){
+//get distance text reference
+distanceTextObject = GameObject.FindGameObjectWithTag (“distanceText”);
+//start GetCoordinate() function
+StartCoroutine (“GetCoordinates”);
+//initialize target and original position
+targetPosition = transform.position;
+originalPosition = transform.position;
+
+}
+
+void Update(){
+//linearly interpolate from current position to target position
+transform.position = Vector3.Lerp(transform.position, targetPosition, speed);
+//rotate by 1 degree about the y axis every frame
+transform.eulerAngles += new Vector3 (0, 1f, 0);
+
+}
+}
+
+18. Before we get started, let’s change the position of the Flying Disk to 4.3, 29.7, 200 inside the inspector. Go to Scene view & make sure inside the FOV.
+19. Let’s build this out. Go to File > Build Settings, and change Settings to IOS (or Android).
+20. Then click Player Settings, and change “Bundle Identifier” to: com.youname.appname & also add the following to “Location Usage Description:” get gps coordinates.
+21. Finally, hit build & run.
+** You might have to go back & reselect ARCamera, and make sure “Device Tracking” still selected, as well as open Config, and make sure under “Device Tracker” that “enable device pose tracking” checked and under “Model Correction Mode” change it to “Handheld.”
+
+// Project 3 – Final Maker-Based Format
+
+Check List:
+
+Make sure you have a Vuforia Developer Account
+Make sure you have a Unity Account
+Make sure you have an Apple ID for iOS deploy
+Make sure you have Xcode
+Make sure you have Android SDK & Java JDK for Android deploy
+Make sure you create a folder on your Desktop for your AR Project, and inside put all your assets
+Make sure you have a printed copy of all your targets
+Vuforia Steps:
+
+1. Sign on to Vuforia Developer Portal
+
+2. Get License > Development [give a name, and confirm]
+
+3. Click on Target Manager Tab > Add a Database > [name, and select device]
+
+add targets, then under type select single image [select your target image, width 1 (proportional relationship to Unity), and check out rating to see how good your image is for tracking]
+click on “show feature” to see a map of features from image that are being used to trigger content [more features = better tracking behavior]
+4. When done adding targets, click Download Database  (this creates a package that we can import into Unity), [chose in the form of unity editor]
+
+5. Drag database package into your AR project folder on Desktop with all your assets (i.e. target images & 3D models)
+
+6. We’re done with Vuforia, but keep it open to get License Key to plug into Unity.
+
+7. Open Unity next.
+
+Unity Steps:
+
+1. Create a New Project, name it, and save on desktop inside folder created for AR Project
+
+2. Go to File > Build Setting > Player Settings > XR Settings, and check “Vuforia Augmented Reality” to create Resources folder & Configuration file.
+
+3.Click on Vuforia Config and Add License Key from Vuforia
+
+4. Import Vuforia Package (from asset store) – [SDK already there]
+
+5. Import Image Target Database you created in Vuforia Developer Portal, then activate it in the Vuforia Configuration
+
+6. Next Add Image Target Prefab to scene window via GameObject > Vuforia > Image
+
+7. Select image target to bring up properties, default to center of coordinate system (0,0,0).
+
+8. Choose corresponding database to just imported, then within database choose specific image target [*If does not show up, go to image target & reset via the settings icon.]
+
+9. Next set up AR camera via Prefabs AR or GameObject > Vuforia > ARCamera, reset to 0,0,0, rotate camera by 90 on x axis to see image target
+
+10. Delete the main camera
+
+11. Import 3D content, via import assets (.obj or .fbx) or by dragging into assets folder
+
+12. Then place it on top of target to make the 3D object a child of image target
+
+13. Play or simulate & will trigger 3D object *[make sure web cam is found in config settings]
+
+14. Set up other image targets (you can add as many as you have)
+
+15. For multiple simultaneous image targets, you need to set the max tracked to # you will trigger for both in & out inside the Vuforia Config inspector.
+
+16. Save scene to assets folder.
+
+Build Steps:
+
+iOS
+
+1. Open the Scene to load project
+
+2. File > Build Settings > iOS = switch platforms [if gray, then you have to download the iOS module > open download page & open package & install] * will need to restart unity for it to activate
+
+3. Need Xcode [check to see if on computer or download for your operating system]
+
+4. Player Settings > [keep default, except other settings: bundle identifier [unique id for your software app; reverse of website] com.appledeveloperid.nameofapp
+
+5. Build & Run
+
+6. Save [will by default into unity project file]; it will take awhile to Compile Code, then automatically Opens Xcode.* [if this does not happen, go to apple developer site & get Xcode].
+
+7. If it is opening for the first time, click enable, and unlock device. [make sure device is connected via USB]
+
+8. Click on name of project & it will bring up settings, then check if bundle identifier is correct
+
+[check automatically sign in, then add apple id & password.* [if you do not have an apple id, you can get one for free at the apple developer site]
+
+9. Next, choose Team, select your own personal team, and then it will automatically create provisioning code et al.
+
+10. Hit Play, then pushes app onto iPhone.* [wait until symbol files are finished processing. When it’s down it says “Clean Succeeded.”]
+
+11. APP should show up [and if an untrusted developer message pops up, to make go away, go into settings of device > general > device management > trust
+
+12. Then launch app, allow it to access camera. VOILA!
+
+Android
+
+1. Open Unity Project, then Add Open Scenes via
+
+File > Build Settings > Android > Switch Platform
+
+2. Next, you need to import a few assets for the package
+
+Android SDK (download & install)
+Java JDK (download & install) [accept & find mac version]
+3. Then we have to put these package paths into unity via Preferences > External Tools
+
+Android studio > Preferences > Appearance & Behavior > System Settings > Android SDK [will show you location], plus also select which operating system for your device. then download.
+
+4. Java [should be in the Library on HD]
+
+5. Now, check Player Settings [default, unless you want to create your own icon], except again Package Name where you put your unique identifier: com.developername.appname, and also
+
+Minimum API & Target API Level [matches the operating system on phone]
+
+6. Before you hit build & run, you need to go into your android phone & change some settings.
+
+Settings > About Phone > Build Number [note version], click 7 times to become a developer [seriously!]
+
+7. Now the Developer Options available (go back up a level to see), click “on” at top of the page, and also make sure usb debugging mode is “on” * [turn these off when you’re not testing things]
+
+8. Then phone is ready for Unity upload
+
+9. First, you’ll also need download this directly to your Android device https://www.android.com/filetransfer/ to your  *[Put APK on cloudsharing platform (i.e. dropbox, google drive) & then download to form]
+
+9. Now back in Unity, hit build & run, and upload the app to the phone
+
+10. When it asks where you want to save, save it in your unity project folder on the desktop.
+
+11. When it finishes compiling, it should automatically give you access to track image targets with your phone.
+
