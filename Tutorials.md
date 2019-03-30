@@ -159,6 +159,8 @@ OVERVIEW:
 
 https://library.vuforia.com/articles/Training/Image-Target-Guide
 
+For Android: https://www.youtube.com/watch?v=AxsY2DuSfnw
+
 Vuforia Set Up:
 
 1. Create new Unity project (3D).
