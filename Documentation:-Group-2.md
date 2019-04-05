@@ -8,3 +8,5 @@ Berkan Betül Gülay Zeynep
 
 [Budget1](https://ibb.co/PYb25Bx)
 [Budget2](https://ibb.co/pLyKB5N)
+
+[Pitch Presentation Group 2](https://docs.google.com/presentation/d/1EkkuaEMdbBnppSzOtvUx8WVNNWA-YtRlaBUb-3eSsEE/edit?usp=sharing)
